@@ -47,7 +47,7 @@ requirements:
     - r-rcpp >=0.12.12
 test:
   commands:
-    - $R -e "sessionInfo(); library('rmumps')"  # [not win]
+    - 'if [[ "${CONDA_BUILD_CROSS_COMPILATION:-}" != "1" || "${CROSSCOMPILING_EMULATOR:-}" != "" ]]; then $R -e "library(rmumps)"; fi'   # [not win]
     - "\"%R%\" -e \"library('rmumps')\""  # [win]
 
 about:
