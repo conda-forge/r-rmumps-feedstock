@@ -1,9 +1,12 @@
 #!/bin/bash
 set -o errexit -o pipefail
-if [[ ${target_platform} =~ linux.* ]] || [[ ${target_platform} == win-32 ]] || [[ ${target_platform} == win-64 ]] || [[ ${target_platform} == osx-64 ]]; then
-  export DISABLE_AUTOBREW=1
-  ${R} CMD INSTALL --build .
-else
-  mkdir -p "${PREFIX}"/lib/R/library/rmumps
-  mv ./* "${PREFIX}"/lib/R/library/rmumps
+
+export DISABLE_AUTOBREW=1
+
+if [[ ${target_platform} =~ linux.* ]] || [[ ${target_platform} =~ osx.* ]]; then
+  if [[ "${CONDA_BUILD_CROSS_COMPILATION:-}" == "1" && -z "${CROSSCOMPILING_EMULATOR:-}" ]]; then
+    ${R} CMD INSTALL --build . --no-test-load
+  else
+    ${R} CMD INSTALL --build .
+  fi
 fi
